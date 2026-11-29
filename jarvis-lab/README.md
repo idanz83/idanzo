@@ -99,3 +99,10 @@ Lab-only passwords live in the build notes, not in the scripts, except the share
 ## Not in this repository
 
 ISO images and VM disk/config files (`*.iso`, `*.vmdk`, `*.vmx`, `*.nvram`, ...). They are large, licensed, and the encrypted VM files are machine-specific; see `.gitignore`.
+
+## Next session
+
+1. Take VMware snapshots of DC01 and CL01 named `Baseline - lab working` (VM > Snapshot > Take Snapshot).
+2. Negative permission test: sign in to CL01 as `JARVIS\nmizrahi` (HR). Expect `S:` = `\\DC01\HR`, and opening `\\DC01\IT` must give *Access denied*.
+3. Build DC02: a second domain controller for `jarvis.lab` (fixed IP, AD DS, promote as additional DC, check replication with `repadmin /replsummary`).
+4. Later: more GPOs (USB storage block, corporate wallpaper, password policy), upload the original lab scripts and summaries from the PC for review.
