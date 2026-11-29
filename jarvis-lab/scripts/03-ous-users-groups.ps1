@@ -17,10 +17,9 @@ function New-OUIfMissing($name, $path) {
 }
 
 # OU=Jarvis
-#   OU=Users\<Department>, OU=Groups, OU=Computers\Workstations, OU=Servers
+#   OU=Users\<Department>, OU=Groups, OU=Computers
 New-OUIfMissing $root $domainDN
-foreach ($ou in 'Users','Groups','Computers','Servers') { New-OUIfMissing $ou $rootDN }
-New-OUIfMissing 'Workstations' "OU=Computers,$rootDN"
+foreach ($ou in 'Users','Groups','Computers') { New-OUIfMissing $ou $rootDN }
 foreach ($d in $departments) { New-OUIfMissing $d "OU=Users,$rootDN" }
 
 # One global security group per department
@@ -55,8 +54,8 @@ foreach ($u in $users) {
     }
 }
 
-# New computers joining the domain land in Jarvis\Computers\Workstations
-redircmp "OU=Workstations,OU=Computers,$rootDN" | Out-Null
+# New computers joining the domain land in Jarvis\Computers
+redircmp "OU=Computers,$rootDN" | Out-Null
 
 Write-Host "`nDone. Users:" -ForegroundColor Cyan
 Get-ADUser -Filter * -SearchBase $rootDN -Properties Department |
