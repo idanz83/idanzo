@@ -20,7 +20,8 @@ Home enterprise lab on VMware Workstation.
 3. Run `scripts/01-prepare-dc01.ps1` in an Administrator PowerShell on DC01: fixed IP, AD DS role, rename to DC01, restart.
 4. Run `scripts/02-promote-dc01.ps1`: creates the `jarvis.lab` forest with DNS, restarts.
 5. Run `scripts/03-ous-users-groups.ps1` as `JARVIS\Administrator`: OU tree under `OU=Jarvis`, `GRP-<Dept>` groups, 8 sample users (initial password `Welcome!2026`, must change at logon), new computers redirected to `Jarvis\Computers`.
-6. Next: DHCP, shares, GPOs, Windows 11 client join.
+6. Run `scripts/04-dhcp.ps1`: DHCP authorized in AD, scope `Jarvis-LAN` 192.168.136.50-120 (router .2, DNS .10, domain jarvis.lab). Then disable the VMware DHCP service on VMnet8.
+7. Next: shares, GPOs, Windows 11 client join.
 
 ## Status
 
@@ -29,4 +30,5 @@ Home enterprise lab on VMware Workstation.
 - [x] Step 1 - prepare
 - [x] Step 2 - promote to DC (verified: jarvis.lab / JARVIS / DC01.jarvis.lab)
 - [x] Step 3 - OUs, groups, users (run step by step, 8 users verified)
-- [ ] Step 4 - DHCP
+- [x] Step 4 - DHCP (scope active, VMnet8 DHCP disabled)
+- [ ] Step 5 - shares
