@@ -63,7 +63,7 @@ Group Policy: `Jarvis-Users-ScreenLock`, linked to `OU=Users,OU=Jarvis`, enforce
 
 Manual steps outside the scripts: create the VMs with the VMware wizard, install the OS and VMware Tools, and untick *Use local DHCP service* for VMnet8 in VMware's Virtual Network Editor after step 4.
 
-Steps 1-6 were run on DC01 one command block at a time and each result was checked (domain, OUs, groups, users, DHCP scope, shares, NTFS ACL, GPO link). Steps 7-8 are written but not yet run.
+Steps 1-6 were run on DC01 one command block at a time and each result was checked (domain, OUs, groups, users, DHCP scope, shares, NTFS ACL, GPO link). CL01 was joined through the GUI (`sysdm.cpl`, the equivalent of step 7) because copy/paste into the VM was not working; the step 7 checks (DHCP lease, DNS) were run by hand.
 
 ## Status
 
@@ -74,9 +74,11 @@ Steps 1-6 were run on DC01 one command block at a time and each result was check
 - [x] DHCP scope active, VMware DHCP on VMnet8 disabled
 - [x] 5 shares with NTFS permissions
 - [x] Drive mapping logon script, screen-lock GPO linked
-- [ ] CL01 installed (Windows 11 Enterprise, vTPM) - in progress
-- [ ] CL01 joined to the domain
-- [ ] End-to-end check as a department user
+- [x] CL01 installed (Windows 11 Enterprise, vTPM, UEFI + Secure Boot)
+- [x] CL01 got `192.168.136.50` from DC01's DHCP scope; `jarvis.lab` resolves
+- [x] CL01 joined to `jarvis.lab`
+- [x] Signed in as `JARVIS\dlevi` (IT): forced password change at first logon, `P:` = `\\DC01\Public` and `S:` = `\\DC01\IT` mapped automatically
+- [ ] Screen-lock GPO confirmed on CL01 (`gpresult /r /scope user`)
 
 ## Troubleshooting log
 
