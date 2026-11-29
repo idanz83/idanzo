@@ -78,7 +78,7 @@ Steps 1-6 were run on DC01 one command block at a time and each result was check
 - [x] CL01 got `192.168.136.50` from DC01's DHCP scope; `jarvis.lab` resolves
 - [x] CL01 joined to `jarvis.lab`
 - [x] Signed in as `JARVIS\dlevi` (IT): forced password change at first logon, `P:` = `\\DC01\Public` and `S:` = `\\DC01\IT` mapped automatically
-- [ ] Screen-lock GPO confirmed on CL01 (`gpresult /r /scope user`)
+- [x] Screen-lock GPO confirmed on CL01: `gpresult /r /scope user` as dlevi lists `Jarvis-Users-ScreenLock` under Applied Group Policy Objects
 
 ## Troubleshooting log
 
