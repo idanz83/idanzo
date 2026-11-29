@@ -127,3 +127,17 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Jarvis Lab: never commit ISOs or VM files
+*.iso
+*.vmdk
+*.vmx
+*.vmxf
+*.vmsd
+*.vmss
+*.vmem
+*.nvram
+*.vmsn
+*.lck/
+jarvis-lab/vms/
+jarvis-lab/downloads/
